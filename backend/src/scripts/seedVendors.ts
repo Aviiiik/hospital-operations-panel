@@ -7,7 +7,7 @@ dotenv.config();
 const MONGO_URI = process.env.MONGO_URI || "mongodb://localhost:27017/hospital";
 
 const VENDORS = [
-  { code: "AROGYA", name: "AROGYA" },
+  { code: "AROGYA", name: "AROGYA DIAGNOSTIC" },
   { code: "2",      name: "AROGYA DIOGNOSTIC" },
   { code: "9",      name: "DRS. TRIBEDI & ROY" },
   { code: "11",     name: "KOLKATA DIAGNOSTIC" },

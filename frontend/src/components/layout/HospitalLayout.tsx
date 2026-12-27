@@ -7,6 +7,7 @@ import {
   DollarSign, Settings, LogOut, Menu, X, Bell,
   Calendar, UserPlus, UserCheck, Stethoscope, ChevronDown, FileText, KeyRound, UserCog,
   Building2, FlaskConical, ClipboardList, Microscope,
+  Receipt, PackagePlus, Boxes, Truck, BarChart3,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -58,7 +59,19 @@ const ALL_NAV_ITEMS: NavItem[] = [
       { title: "Test Catalogue", path: "/diagnostics/tests",       icon: FlaskConical },
     ],
   },
-  { title: "Pharmacy",  icon: Pill,         path: "/pharmacy",   roles: ["admin", "pharmacist", "doctor", "nurse"] },
+  {
+    title: "Pharmacy", icon: Pill, path: "/pharmacy",
+    roles: ["admin", "pharmacist"],
+    subItems: [
+      { title: "Sale Bill",      path: "/pharmacy/sale",      icon: Receipt },
+      { title: "Purchase Entry", path: "/pharmacy/purchase",  icon: PackagePlus },
+      { title: "Bills",          path: "/pharmacy/bills",     icon: ClipboardList },
+      { title: "Stock",          path: "/pharmacy/stock",     icon: Boxes },
+      { title: "Items",          path: "/pharmacy/items",     icon: Pill },
+      { title: "Suppliers",      path: "/pharmacy/suppliers", icon: Truck },
+      { title: "Reports",        path: "/pharmacy/reports",   icon: BarChart3 },
+    ],
+  },
   { title: "Accounts",  icon: DollarSign,   path: "/accounts",   roles: ["admin", "accountant", "labtech"] },
   { title: "Operations",icon: Settings,     path: "/operations", roles: ["admin", "labtech"] },
   { title: "Users",     icon: Users,        path: "/users",      roles: ["admin"] },

@@ -35,7 +35,13 @@ import DiagnosticsNewPatient    from "./pages/diagnostics/DiagnosticsNewPatient"
 import DiagnosticsSearchPatient from "./pages/diagnostics/DiagnosticsSearchPatient";
 import DiagnosticsEditPatient   from "./pages/diagnostics/DiagnosticsEditPatient";
 import DiagnosticTests          from "./pages/diagnostics/DiagnosticTests";
-import Pharmacy         from "./pages/pharmacy/Pharmacy";
+import PharmacySaleBill      from "./pages/pharmacy/SaleBill";
+import PharmacyPurchaseEntry from "./pages/pharmacy/PurchaseEntry";
+import PharmacyBillList      from "./pages/pharmacy/BillList";
+import PharmacyStock         from "./pages/pharmacy/Stock";
+import PharmacyItems         from "./pages/pharmacy/Items";
+import PharmacySuppliers     from "./pages/pharmacy/Suppliers";
+import PharmacyReports       from "./pages/pharmacy/Reports";
 import Operations       from "./pages/operations/Operations";
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
@@ -112,7 +118,14 @@ function App() {
             <Route path="diagnostics/tests"           element={<DiagnosticsGuard><DiagnosticTests /></DiagnosticsGuard>} />
 
             {/* Pharmacy */}
-            <Route path="pharmacy" element={<RoleRoute allowed={["admin","pharmacist","doctor","nurse"]}><Pharmacy /></RoleRoute>} />
+            <Route path="pharmacy"           element={<Navigate to="/pharmacy/sale" replace />} />
+            <Route path="pharmacy/sale"      element={<RoleRoute allowed={["admin","pharmacist"]}><PharmacySaleBill /></RoleRoute>} />
+            <Route path="pharmacy/purchase"  element={<RoleRoute allowed={["admin","pharmacist"]}><PharmacyPurchaseEntry /></RoleRoute>} />
+            <Route path="pharmacy/bills"     element={<RoleRoute allowed={["admin","pharmacist"]}><PharmacyBillList /></RoleRoute>} />
+            <Route path="pharmacy/stock"     element={<RoleRoute allowed={["admin","pharmacist"]}><PharmacyStock /></RoleRoute>} />
+            <Route path="pharmacy/items"     element={<RoleRoute allowed={["admin","pharmacist"]}><PharmacyItems /></RoleRoute>} />
+            <Route path="pharmacy/suppliers" element={<RoleRoute allowed={["admin","pharmacist"]}><PharmacySuppliers /></RoleRoute>} />
+            <Route path="pharmacy/reports"   element={<RoleRoute allowed={["admin","pharmacist"]}><PharmacyReports /></RoleRoute>} />
 
             {/* Accounts */}
             <Route path="accounts" element={<RoleRoute allowed={["admin","accountant","labtech"]}><Accounts /></RoleRoute>} />
