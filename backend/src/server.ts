@@ -9,6 +9,7 @@ import userRoutes from "./routes/userRoutes.js";
 import opdRoutes from "./routes/opdRoutes.js";
 import ipdRoutes from "./routes/ipdRoutes.js";
 import diagnosticsRoutes from "./routes/diagnosticsRoutes.js";
+import pharmacyRoutes from "./routes/pharmacyRoutes.js";
 
 dotenv.config();
 
@@ -34,7 +35,10 @@ app.use(
 // HTTP request logging
 app.use(morgan(NODE_ENV === "production" ? "combined" : "dev"));
 
-// Body parsing with size guard
+// Body parsing with size guard. Pharmacy bills / purchase invoices can carry
+// many rows, so that prefix gets a larger limit (parsed first; the global
+// parser then skips the already-parsed body).
+app.use("/api/pharmacy", express.json({ limit: "256kb" }));
 app.use(express.json({ limit: "10kb" }));
 app.use(express.urlencoded({ extended: false, limit: "10kb" }));
 
@@ -44,6 +48,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/opd", opdRoutes);
 app.use("/api/ipd", ipdRoutes);
 app.use("/api/diagnostics", diagnosticsRoutes);
+app.use("/api/pharmacy", pharmacyRoutes);
 
 app.get("/", (_req, res) => {
   res.json({ status: "ok", message: "Hospital Backend is running" });
